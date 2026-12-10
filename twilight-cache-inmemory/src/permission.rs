@@ -931,6 +931,8 @@ mod tests {
         });
         cache.update(&MemberUpdate {
             avatar: None,
+            banner: None,
+            avatar_decoration_data: None,
             communication_disabled_until: None,
             guild_id: GUILD_ID,
             deaf: None,
@@ -941,6 +943,7 @@ mod tests {
             pending: false,
             premium_since: None,
             roles: Vec::from([OTHER_ROLE_ID]),
+            unusual_dm_activity_until: None,
             user: test::user(USER_ID),
         });
         cache.update(&role_create(
@@ -1120,6 +1123,8 @@ mod tests {
         ));
         cache.update(&MemberUpdate {
             avatar: None,
+            banner: None,
+            avatar_decoration_data: None,
             communication_disabled_until: Some(in_past),
             guild_id: GUILD_ID,
             deaf: None,
@@ -1130,6 +1135,7 @@ mod tests {
             pending: false,
             premium_since: None,
             roles: Vec::from([OTHER_ROLE_ID]),
+            unusual_dm_activity_until: None,
             user: test::user(USER_ID),
         });
         assert_eq!(Permissions::all(), permissions.root(USER_ID, GUILD_ID)?);

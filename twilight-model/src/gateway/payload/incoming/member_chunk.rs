@@ -307,6 +307,7 @@ mod tests {
                     pending: false,
                     premium_since: None,
                     roles: vec![Id::new(6), Id::new(7)],
+                    unusual_dm_activity_until: None,
                     user: User {
                         id: Id::new(2),
                         accent_color: None,
@@ -342,6 +343,7 @@ mod tests {
                     pending: false,
                     premium_since: None,
                     roles: vec![Id::new(6)],
+                    unusual_dm_activity_until: None,
                     user: User {
                         id: Id::new(3),
                         accent_color: None,
@@ -377,6 +379,7 @@ mod tests {
                     pending: true,
                     premium_since: None,
                     roles: vec![Id::new(6)],
+                    unusual_dm_activity_until: None,
                     user: User {
                         id: Id::new(5),
                         accent_color: None,
@@ -412,6 +415,7 @@ mod tests {
                     pending: false,
                     premium_since: None,
                     roles: vec![Id::new(6)],
+                    unusual_dm_activity_until: None,
                     user: User {
                         id: Id::new(6),
                         accent_color: None,

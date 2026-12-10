@@ -38,13 +38,32 @@ pub struct MemberUpdate {
     pub pending: bool,
     pub premium_since: Option<Timestamp>,
     pub roles: Vec<Id<RoleMarker>>,
+    /// Time until which Discord has flagged the member for unusual DM
+    /// activity.
+    ///
+    /// Undocumented by Discord. `None` if the field was not sent, `Some(None)`
+    /// if it was sent as `null` (the flag was cleared) and `Some(Some(_))` if
+    /// a timestamp was sent.
+    #[allow(clippy::option_option)]
+    #[serde(
+        default,
+        deserialize_with = "crate::util::nullable::deserialize",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub unusual_dm_activity_until: Option<Option<Timestamp>>,
     pub user: User,
 }
 
 #[cfg(test)]
 mod tests {
     use super::MemberUpdate;
-    use crate::{guild::MemberFlags, id::Id, test::image_hash, user::User, util::Timestamp};
+    use crate::{
+        guild::MemberFlags,
+        id::Id,
+        test::image_hash,
+        user::{User, UserFlags},
+        util::Timestamp,
+    };
     use serde_test::Token;
 
     #[test]
@@ -68,6 +87,7 @@ mod tests {
             pending: false,
             premium_since: None,
             roles: vec![],
+            unusual_dm_activity_until: None,
             user: User {
                 accent_color: None,
                 avatar_decoration: None,
@@ -162,5 +182,53 @@ mod tests {
                 Token::StructEnd,
             ],
         )
+    }
+
+    #[test]
+    fn unusual_dm_activity_until_present_null_absent() {
+        let base = |extra: &str| {
+            format!(
+                r#"{{"guild_id":"1234","roles":[],"user":{{"id":"3","username":"twilight","discriminator":"0001","avatar":null,"public_flags":1048576}}{extra}}}"#
+            )
+        };
+
+        let present = serde_json::from_str::<MemberUpdate>(&base(
+            r#","unusual_dm_activity_until":"2026-12-01T10:00:00.000000+00:00""#,
+        ))
+        .unwrap();
+        assert_eq!(
+            present.unusual_dm_activity_until,
+            Some(Some(
+                Timestamp::parse("2026-12-01T10:00:00.000000+00:00").unwrap()
+            ))
+        );
+        assert_eq!(
+            serde_json::to_value(&present).unwrap()["unusual_dm_activity_until"],
+            "2026-12-01T10:00:00.000000+00:00"
+        );
+
+        let null =
+            serde_json::from_str::<MemberUpdate>(&base(r#","unusual_dm_activity_until":null"#))
+                .unwrap();
+        assert_eq!(null.unusual_dm_activity_until, Some(None));
+        let value = serde_json::to_value(&null).unwrap();
+        assert!(value["unusual_dm_activity_until"].is_null());
+        assert!(
+            value
+                .as_object()
+                .unwrap()
+                .contains_key("unusual_dm_activity_until")
+        );
+
+        let absent = serde_json::from_str::<MemberUpdate>(&base("")).unwrap();
+        assert_eq!(absent.unusual_dm_activity_until, None);
+        assert!(
+            !serde_json::to_value(&absent)
+                .unwrap()
+                .as_object()
+                .unwrap()
+                .contains_key("unusual_dm_activity_until")
+        );
+        assert_eq!(absent.user.public_flags, Some(UserFlags::SPAMMER));
     }
 }

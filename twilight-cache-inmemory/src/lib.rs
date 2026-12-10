@@ -1105,6 +1105,7 @@ mod tests {
                 pending: false,
                 premium_since: None,
                 roles: vec![Id::new(1), Id::new(2)],
+                unusual_dm_activity_until: None,
                 user,
             },
         );

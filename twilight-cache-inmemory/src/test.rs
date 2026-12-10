@@ -138,6 +138,7 @@ pub fn cache_with_message_and_reactions() -> DefaultInMemoryCache {
             pending: false,
             premium_since: None,
             roles: Vec::new(),
+            unusual_dm_activity_until: None,
             user: User {
                 accent_color: None,
                 avatar: Some(avatar),
@@ -183,6 +184,7 @@ pub fn cache_with_message_and_reactions() -> DefaultInMemoryCache {
         pending: false,
         premium_since: None,
         roles: Vec::new(),
+        unusual_dm_activity_until: None,
         user: User {
             accent_color: None,
             avatar: Some(user_5_avatar),
@@ -320,6 +322,7 @@ pub fn member(id: Id<UserMarker>) -> Member {
         pending: false,
         premium_since: None,
         roles: Vec::new(),
+        unusual_dm_activity_until: None,
         user: user(id),
     }
 }

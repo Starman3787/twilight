@@ -55,6 +55,7 @@ mod tests {
                 pending: false,
                 premium_since: None,
                 roles: vec![Id::new(4)],
+                unusual_dm_activity_until: None,
                 user: User {
                     id: Id::new(1),
                     accent_color: None,
@@ -209,6 +210,7 @@ mod tests {
                 pending: false,
                 premium_since: None,
                 roles: vec![Id::new(123), Id::new(124)],
+                unusual_dm_activity_until: None,
                 user: User {
                     id: Id::new(1_234_123_123_123),
                     accent_color: None,

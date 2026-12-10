@@ -313,6 +313,7 @@ mod tests {
             pending: false,
             premium_since: None,
             roles: Vec::new(),
+            unusual_dm_activity_until: None,
             user: test::user(user_id),
         };
 
@@ -336,6 +337,7 @@ mod tests {
             pending: false,
             premium_since: None,
             roles: Vec::new(),
+            unusual_dm_activity_until: None,
             user: updated_user.clone(),
         });
 

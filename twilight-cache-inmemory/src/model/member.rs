@@ -141,6 +141,7 @@ impl From<Member> for CachedMember {
             pending,
             premium_since,
             roles,
+            unusual_dm_activity_until: _,
             user,
         } = member;
 
@@ -393,6 +394,7 @@ mod tests {
             pending: false,
             premium_since: None,
             roles: Vec::new(),
+            unusual_dm_activity_until: None,
             user: user(),
         };
 
