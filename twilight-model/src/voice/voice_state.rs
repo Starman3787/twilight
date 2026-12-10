@@ -150,6 +150,7 @@ mod tests {
                 pending: false,
                 premium_since: Some(premium_since),
                 roles: Vec::new(),
+                unusual_dm_activity_until: None,
                 user: User {
                     accent_color: None,
                     avatar: None,

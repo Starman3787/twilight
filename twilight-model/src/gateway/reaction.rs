@@ -74,6 +74,7 @@ mod tests {
                 pending: false,
                 premium_since: None,
                 roles: vec![Id::new(5)],
+                unusual_dm_activity_until: None,
                 user: User {
                     accent_color: None,
                     avatar: Some(image_hash::AVATAR),

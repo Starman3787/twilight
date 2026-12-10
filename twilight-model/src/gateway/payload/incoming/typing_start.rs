@@ -53,6 +53,7 @@ mod tests {
                 pending: false,
                 premium_since: None,
                 roles: vec![Id::new(4)],
+                unusual_dm_activity_until: None,
                 user: User {
                     id: Id::new(3),
                     accent_color: None,

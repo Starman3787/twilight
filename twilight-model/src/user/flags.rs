@@ -36,6 +36,10 @@ bitflags! {
         /// Bot uses only HTTP interactions and is shown in the online member
         /// list.
         const BOT_HTTP_INTERACTIONS = 1 << 19;
+        /// User has been flagged by Discord as a spammer.
+        ///
+        /// Undocumented by Discord.
+        const SPAMMER = 1 << 20;
         /// User is an [Active Developer].
         ///
         /// [Active Developer]: https://support-dev.discord.com/hc/articles/10113997751447
@@ -116,6 +120,7 @@ mod tests {
     const_assert_eq!(UserFlags::VERIFIED_DEVELOPER.bits(), 1 << 17);
     const_assert_eq!(UserFlags::MODERATOR_PROGRAMS_ALUMNI.bits(), 1 << 18);
     const_assert_eq!(UserFlags::BOT_HTTP_INTERACTIONS.bits(), 1 << 19);
+    const_assert_eq!(UserFlags::SPAMMER.bits(), 1 << 20);
     const_assert_eq!(UserFlags::ACTIVE_DEVELOPER.bits(), 1 << 22);
 
     #[test]
@@ -123,6 +128,11 @@ mod tests {
         serde_test::assert_tokens(
             &UserFlags::PARTNER,
             &[Token::U64(UserFlags::PARTNER.bits())],
+        );
+        serde_test::assert_tokens(&UserFlags::SPAMMER, &[Token::U64(1 << 20)]);
+        serde_test::assert_de_tokens(
+            &(UserFlags::SPAMMER | UserFlags::STAFF),
+            &[Token::U64((1 << 20) | 1)],
         );
         // Deserialization truncates unknown bits.
         serde_test::assert_de_tokens(&UserFlags::empty(), &[Token::U64(1 << 63)]);

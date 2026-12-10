@@ -57,6 +57,7 @@ mod tests {
                 pending: true,
                 premium_since: None,
                 roles: vec![],
+                unusual_dm_activity_until: None,
                 user: User {
                     id: Id::new(2),
                     accent_color: None,

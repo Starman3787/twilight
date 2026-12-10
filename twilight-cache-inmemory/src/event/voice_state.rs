@@ -303,6 +303,7 @@ mod tests {
                 pending: false,
                 premium_since: None,
                 roles: Vec::new(),
+                unusual_dm_activity_until: None,
                 user: User {
                     accent_color: None,
                     avatar: Some(avatar),
