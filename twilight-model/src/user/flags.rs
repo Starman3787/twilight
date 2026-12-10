@@ -49,7 +49,7 @@ bitflags! {
 
 impl<'de> Deserialize<'de> for UserFlags {
     fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        Ok(Self::from_bits_truncate(u64::deserialize(deserializer)?))
+        Ok(Self::from_bits_retain(u64::deserialize(deserializer)?))
     }
 }
 
@@ -134,7 +134,12 @@ mod tests {
             &(UserFlags::SPAMMER | UserFlags::STAFF),
             &[Token::U64((1 << 20) | 1)],
         );
-        // Deserialization truncates unknown bits.
-        serde_test::assert_de_tokens(&UserFlags::empty(), &[Token::U64(1 << 63)]);
+        // Deserialization retains unknown bits so they survive a round trip.
+        let unknown = UserFlags::from_bits_retain((1 << 40) | UserFlags::SPAMMER.bits());
+        serde_test::assert_tokens(&unknown, &[Token::U64((1 << 40) | (1 << 20))]);
+        serde_test::assert_tokens(
+            &UserFlags::from_bits_retain(1 << 63),
+            &[Token::U64(1 << 63)],
+        );
     }
 }
