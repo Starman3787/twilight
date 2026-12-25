@@ -588,7 +588,7 @@ impl<'de> Visitor<'de> for ComponentVisitor {
 
         let mut id: Option<i32> = None;
         let mut content: Option<String> = None;
-        let mut items: Option<Vec<MediaGalleryItem>> = None;
+        let mut items: Option<Value> = None;
         let mut divider: Option<bool> = None;
         let mut spacing: Option<SeparatorSpacingSize> = None;
         let mut file: Option<UnfurledMediaItem> = None;
@@ -979,7 +979,10 @@ impl<'de> Visitor<'de> for ComponentVisitor {
                 Self::Value::TextDisplay(TextDisplay { content, id })
             }
             ComponentType::MediaGallery => {
-                let items = items.ok_or_else(|| DeError::missing_field("items"))?;
+                let items = items
+                    .ok_or_else(|| DeError::missing_field("items"))?
+                    .deserialize_into()
+                    .map_err(DeserializerError::into_error)?;
 
                 Self::Value::MediaGallery(MediaGallery { id, items })
             }
@@ -1583,6 +1586,18 @@ mod tests {
         From<SelectMenu>,
         From<TextInput>
     );
+
+    #[test]
+    fn an_unknown_component_with_items_of_another_shape() {
+        let component: Component = serde_json::from_str(
+            r#"{"type":17,"components":[{"type":24,"id":5,"items":[{"label":"Activity","expanded":true,"components":[{"type":10,"id":6,"content":"a"}]}]}]}"#,
+        )
+        .unwrap();
+        let Component::Container(container) = component else {
+            panic!("a container");
+        };
+        assert_eq!(container.components, Vec::from([Component::Unknown(24)]));
+    }
 
     #[allow(clippy::too_many_lines)]
     #[test]
